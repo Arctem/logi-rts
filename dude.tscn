@@ -1,0 +1,58 @@
+[gd_scene load_steps=7 format=3 uid="uid://can60j6rsax22"]
+
+[ext_resource type="Texture2D" uid="uid://wm214n184oj8" path="res://dude.png" id="1_8kvd6"]
+[ext_resource type="Script" uid="uid://ebkuftqwtlrp" path="res://dude.gd" id="1_prwsp"]
+[ext_resource type="PackedScene" uid="uid://b3b0lcwtmwyvx" path="res://bullet.tscn" id="2_62y41"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_prwsp"]
+friction = 0.5
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_prwsp"]
+radius = 8.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_62y41"]
+radius = 400.0
+
+[node name="Dude" type="RigidBody2D"]
+physics_material_override = SubResource("PhysicsMaterial_prwsp")
+gravity_scale = 0.0
+lock_rotation = true
+script = ExtResource("1_prwsp")
+ammunition_type = ExtResource("2_62y41")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_8kvd6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_prwsp")
+
+[node name="ThinkReminder" type="Timer" parent="."]
+process_callback = 0
+wait_time = 0.2
+autostart = true
+
+[node name="DetectionArea" type="Area2D" parent="."]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+shape = SubResource("CircleShape2D_62y41")
+
+[node name="ShootReadyTimer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+autostart = true
+
+[node name="HealingTimer" type="Timer" parent="."]
+wait_time = 10.0
+
+[node name="InjuryShroud" type="Polygon2D" parent="."]
+z_index = 1
+color = Color(0, 0, 0, 0.627451)
+polygon = PackedVector2Array(0, -8, 6, -6, 8, 0, 6, 6, 0, 8, -6, 6, -8, 0, -6, -6)
+
+[connection signal="bullet_fired" from="." to="." method="_on_bullet_fired"]
+[connection signal="timeout" from="ThinkReminder" to="." method="_on_think_reminder_timeout"]
+[connection signal="timeout" from="ShootReadyTimer" to="." method="_on_shoot_ready_timer_timeout"]
+[connection signal="timeout" from="HealingTimer" to="." method="_on_healing_timer_timeout"]

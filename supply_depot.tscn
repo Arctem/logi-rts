@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://b886lyre3jse6"]
+
+[ext_resource type="Texture2D" uid="uid://bsjhjci73mybq" path="res://supplies.png" id="1_3t4a5"]
+[ext_resource type="Script" uid="uid://jsfixqby2o6c" path="res://supply_depot.gd" id="1_mjt8n"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3t4a5"]
+radius = 19.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mjt8n"]
+radius = 43.046486
+
+[node name="Supply Depot" type="StaticBody2D"]
+script = ExtResource("1_mjt8n")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(3, 3)
+texture = ExtResource("1_3t4a5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(2, 0)
+shape = SubResource("CircleShape2D_3t4a5")
+
+[node name="Supply Radius" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Supply Radius"]
+shape = SubResource("CircleShape2D_mjt8n")

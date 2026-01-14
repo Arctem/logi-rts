@@ -1,0 +1,60 @@
+[gd_scene load_steps=7 format=3 uid="uid://b0b8fgcw405x6"]
+
+[ext_resource type="Script" uid="uid://br56pgwnfg2jq" path="res://squad.gd" id="1_y53ws"]
+[ext_resource type="Texture2D" uid="uid://u7aftujf0iar" path="res://icon.svg" id="2_36enk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y53ws"]
+radius = 100.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_36enk"]
+radius = 500.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y53ws"]
+size = Vector2(200, 10)
+
+[sub_resource type="Curve2D" id="Curve2D_y53ws"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, -100, 0, 0, 0, 0, 0, 100)
+}
+point_count = 2
+
+[node name="Squad" type="Area2D"]
+script = ExtResource("1_y53ws")
+metadata/_edit_group_ = true
+
+[node name="TargetChangeTimer" type="Timer" parent="."]
+process_callback = 0
+wait_time = 5.0
+autostart = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("CircleShape2D_y53ws")
+
+[node name="DetectionArea" type="Area2D" parent="."]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+shape = SubResource("CircleShape2D_36enk")
+
+[node name="BattleLine" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BattleLine"]
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_y53ws")
+
+[node name="BattleLinePath" type="Path2D" parent="BattleLine"]
+curve = SubResource("Curve2D_y53ws")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="BattleLine/BattleLinePath"]
+position = Vector2(0, -100)
+rotation = 1.5707964
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+rotation = 1.5707964
+scale = Vector2(0.12499999, 0.12499999)
+texture = ExtResource("2_36enk")
+
+[connection signal="timeout" from="TargetChangeTimer" to="." method="_on_target_change_timer_timeout"]
+[connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
+[connection signal="body_entered" from="BattleLine" to="." method="_on_battle_line_body_entered"]

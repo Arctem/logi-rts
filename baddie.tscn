@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://ba0318bhcpr1p"]
+
+[ext_resource type="Texture2D" uid="uid://dslyvxdlq347n" path="res://baddie.png" id="1_6vorl"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6vorl"]
+radius = 8.0
+
+[node name="Baddie" type="RigidBody2D"]
+gravity_scale = 0.0
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_6vorl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_6vorl")

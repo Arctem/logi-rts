@@ -1,0 +1,248 @@
+[gd_scene load_steps=9 format=3 uid="uid://bio10ia3cjmx4"]
+
+[ext_resource type="Script" uid="uid://bh75i8cay1bw0" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://can60j6rsax22" path="res://dude.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://ba0318bhcpr1p" path="res://baddie.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://b886lyre3jse6" path="res://supply_depot.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://b0b8fgcw405x6" path="res://squad.tscn" id="5_lquwl"]
+[ext_resource type="Texture2D" uid="uid://wm214n184oj8" path="res://dude.png" id="6_5vw27"]
+[ext_resource type="Script" uid="uid://dyfv26n0td8js" path="res://faction.gd" id="6_7mycd"]
+[ext_resource type="Texture2D" uid="uid://bdlsfndsootse" path="res://reddude.png" id="7_kek77"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_0xm2m")
+baddie_scene = ExtResource("2_h2yge")
+
+[node name="StartPosition" type="Marker2D" parent="."]
+
+[node name="Green Faction" type="Node" parent="."]
+script = ExtResource("6_7mycd")
+unit_texture = ExtResource("6_5vw27")
+default_direction = Vector2(1, 0)
+metadata/_custom_type_script = "uid://dyfv26n0td8js"
+
+[node name="Red Faction" type="Node" parent="."]
+script = ExtResource("6_7mycd")
+unit_texture = ExtResource("7_kek77")
+default_direction = Vector2(-1, 0)
+metadata/_custom_type_script = "uid://dyfv26n0td8js"
+
+[node name="Green Supply Depot" parent="." node_paths=PackedStringArray("faction") instance=ExtResource("4_1bvp3")]
+position = Vector2(40, 336)
+faction = NodePath("../Green Faction")
+
+[node name="Green Squad" parent="." node_paths=PackedStringArray("faction", "depot") instance=ExtResource("5_lquwl")]
+position = Vector2(520, 288)
+faction = NodePath("../Green Faction")
+depot = NodePath("../Green Supply Depot")
+
+[node name="Green Squad2" parent="." node_paths=PackedStringArray("faction", "depot") instance=ExtResource("5_lquwl")]
+position = Vector2(512, 524)
+faction = NodePath("../Green Faction")
+depot = NodePath("../Green Supply Depot")
+
+[node name="Red Squad" parent="." node_paths=PackedStringArray("faction", "depot") instance=ExtResource("5_lquwl")]
+position = Vector2(776, 288)
+faction = NodePath("../Red Faction")
+depot = NodePath("../Red Supply Depot")
+
+[node name="Red Squad2" parent="." node_paths=PackedStringArray("faction", "depot") instance=ExtResource("5_lquwl")]
+position = Vector2(776, 524)
+faction = NodePath("../Red Faction")
+depot = NodePath("../Red Supply Depot")
+
+[node name="Red Supply Depot" parent="." node_paths=PackedStringArray("faction") instance=ExtResource("4_1bvp3")]
+position = Vector2(1160, 312)
+faction = NodePath("../Red Faction")
+
+[node name="DudeGreen" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(64, 96)
+squad = NodePath("../Green Squad")
+
+[node name="DudeGreen2" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(96, 88)
+squad = NodePath("../Green Squad")
+
+[node name="DudeGreen3" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(88, 64)
+squad = NodePath("../Green Squad")
+
+[node name="DudeGreen4" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(40, 176)
+squad = NodePath("../Green Squad")
+
+[node name="DudeGreen5" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(72, 168)
+squad = NodePath("../Green Squad")
+
+[node name="DudeGreen6" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(64, 144)
+squad = NodePath("../Green Squad")
+
+[node name="DudeGreen7" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(168, 120)
+squad = NodePath("../Green Squad")
+
+[node name="DudeGreen8" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(200, 112)
+squad = NodePath("../Green Squad")
+
+[node name="DudeGreen9" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(192, 88)
+squad = NodePath("../Green Squad")
+
+[node name="DudeGreen10" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(120, 176)
+squad = NodePath("../Green Squad")
+
+[node name="DudeGreen11" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(152, 168)
+squad = NodePath("../Green Squad")
+
+[node name="DudeGreen12" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(144, 144)
+squad = NodePath("../Green Squad")
+
+[node name="DudeGreen13" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(64, 532)
+squad = NodePath("../Green Squad2")
+
+[node name="DudeGreen14" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(96, 524)
+squad = NodePath("../Green Squad2")
+
+[node name="DudeGreen15" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(88, 500)
+squad = NodePath("../Green Squad2")
+
+[node name="DudeGreen16" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(40, 612)
+squad = NodePath("../Green Squad2")
+
+[node name="DudeGreen17" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(72, 604)
+squad = NodePath("../Green Squad2")
+
+[node name="DudeGreen18" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(64, 580)
+squad = NodePath("../Green Squad2")
+
+[node name="DudeGreen19" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(168, 556)
+squad = NodePath("../Green Squad2")
+
+[node name="DudeGreen20" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(200, 548)
+squad = NodePath("../Green Squad2")
+
+[node name="DudeGreen21" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(192, 524)
+squad = NodePath("../Green Squad2")
+
+[node name="DudeGreen22" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(120, 612)
+squad = NodePath("../Green Squad2")
+
+[node name="DudeGreen23" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(152, 604)
+squad = NodePath("../Green Squad2")
+
+[node name="DudeGreen24" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(144, 580)
+squad = NodePath("../Green Squad2")
+
+[node name="DudeRed" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(1072, 104)
+squad = NodePath("../Red Squad")
+
+[node name="DudeRed2" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(1120, 104)
+squad = NodePath("../Red Squad")
+
+[node name="DudeRed3" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(1104, 144)
+squad = NodePath("../Red Squad")
+
+[node name="DudeRed4" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(920, 192)
+squad = NodePath("../Red Squad")
+
+[node name="DudeRed5" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(968, 192)
+squad = NodePath("../Red Squad")
+
+[node name="DudeRed6" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(952, 232)
+squad = NodePath("../Red Squad")
+
+[node name="DudeRed7" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(976, 88)
+squad = NodePath("../Red Squad")
+
+[node name="DudeRed8" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(1024, 88)
+squad = NodePath("../Red Squad")
+
+[node name="DudeRed9" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(1008, 128)
+squad = NodePath("../Red Squad")
+
+[node name="DudeRed10" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(864, 136)
+squad = NodePath("../Red Squad")
+
+[node name="DudeRed11" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(912, 136)
+squad = NodePath("../Red Squad")
+
+[node name="DudeRed12" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(896, 176)
+squad = NodePath("../Red Squad")
+
+[node name="DudeRed13" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(1128, 484)
+squad = NodePath("../Red Squad2")
+
+[node name="DudeRed14" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(1176, 484)
+squad = NodePath("../Red Squad2")
+
+[node name="DudeRed15" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(1160, 524)
+squad = NodePath("../Red Squad2")
+
+[node name="DudeRed16" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(976, 572)
+squad = NodePath("../Red Squad2")
+
+[node name="DudeRed17" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(1024, 572)
+squad = NodePath("../Red Squad2")
+
+[node name="DudeRed18" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(1008, 612)
+squad = NodePath("../Red Squad2")
+
+[node name="DudeRed19" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(1032, 468)
+squad = NodePath("../Red Squad2")
+
+[node name="DudeRed20" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(1080, 468)
+squad = NodePath("../Red Squad2")
+
+[node name="DudeRed21" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(1064, 508)
+squad = NodePath("../Red Squad2")
+
+[node name="DudeRed22" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(920, 516)
+squad = NodePath("../Red Squad2")
+
+[node name="DudeRed23" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(968, 516)
+squad = NodePath("../Red Squad2")
+
+[node name="DudeRed24" parent="." node_paths=PackedStringArray("squad") instance=ExtResource("1_ig7tw")]
+position = Vector2(952, 556)
+squad = NodePath("../Red Squad2")
