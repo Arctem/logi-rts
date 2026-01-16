@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3 uid="uid://cc1kxpkf1wtie"]
+
+[ext_resource type="Script" uid="uid://cvin0s3duxxli" path="res://frontline_trench.gd" id="1_lvafm"]
+[ext_resource type="Script" uid="uid://c54h6qn0eqroe" path="res://faction_membership_component.gd" id="1_r5r07"]
+[ext_resource type="PackedScene" uid="uid://bmxpkc3dscs7f" path="res://fortification_position_component.tscn" id="3_lvafm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bi3ij"]
+size = Vector2(100, 300)
+
+[sub_resource type="Curve2D" id="Curve2D_lvafm"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, -140, 0, 0, 0, 0, 0, 140)
+}
+point_count = 2
+
+[node name="FrontlineTrench" type="Area2D"]
+script = ExtResource("1_lvafm")
+metadata/_edit_group_ = true
+
+[node name="Polygon2D" type="Polygon2D" parent="."]
+color = Color(0.4076469, 0.24614945, 0.07329055, 1)
+polygon = PackedVector2Array(-50, -150, 50, -150, 50, 150, -50, 150)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_bi3ij")
+
+[node name="FactionMembershipComponent" type="Node" parent="."]
+script = ExtResource("1_r5r07")
+metadata/_custom_type_script = "uid://c54h6qn0eqroe"
+
+[node name="FortificationPositionComponent" parent="." instance=ExtResource("3_lvafm")]
+position = Vector2(40, 0)
+fortification_positions = 18
+
+[node name="Path2D" type="Path2D" parent="FortificationPositionComponent"]
+curve = SubResource("Curve2D_lvafm")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="FortificationPositionComponent/Path2D"]
+position = Vector2(0, -140)
+rotation = 1.5707964

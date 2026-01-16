@@ -2,12 +2,8 @@
 
 [ext_resource type="Script" uid="uid://br56pgwnfg2jq" path="res://squad.gd" id="1_y53ws"]
 [ext_resource type="Texture2D" uid="uid://u7aftujf0iar" path="res://icon.svg" id="2_36enk"]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_y53ws"]
-radius = 100.0
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_36enk"]
-radius = 500.0
+[ext_resource type="Script" uid="uid://buohk8sjafpoe" path="res://stationable_component.gd" id="3_wdgko"]
+[ext_resource type="Script" uid="uid://c54h6qn0eqroe" path="res://faction_membership_component.gd" id="4_nerav"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y53ws"]
 size = Vector2(200, 10)
@@ -18,7 +14,7 @@ _data = {
 }
 point_count = 2
 
-[node name="Squad" type="Area2D"]
+[node name="Squad" type="Node2D"]
 script = ExtResource("1_y53ws")
 metadata/_edit_group_ = true
 
@@ -26,16 +22,6 @@ metadata/_edit_group_ = true
 process_callback = 0
 wait_time = 5.0
 autostart = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-visible = false
-shape = SubResource("CircleShape2D_y53ws")
-
-[node name="DetectionArea" type="Area2D" parent="."]
-visible = false
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
-shape = SubResource("CircleShape2D_36enk")
 
 [node name="BattleLine" type="Area2D" parent="."]
 
@@ -55,6 +41,12 @@ rotation = 1.5707964
 scale = Vector2(0.12499999, 0.12499999)
 texture = ExtResource("2_36enk")
 
+[node name="StationableComponent" type="Node" parent="."]
+script = ExtResource("3_wdgko")
+metadata/_custom_type_script = "uid://buohk8sjafpoe"
+
+[node name="FactionMembershipComponent" type="Node" parent="."]
+script = ExtResource("4_nerav")
+metadata/_custom_type_script = "uid://c54h6qn0eqroe"
+
 [connection signal="timeout" from="TargetChangeTimer" to="." method="_on_target_change_timer_timeout"]
-[connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
-[connection signal="body_entered" from="BattleLine" to="." method="_on_battle_line_body_entered"]

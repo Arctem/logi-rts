@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://cpdbbctfvbh8f"]
+
+[ext_resource type="Script" uid="uid://d06cg2degusng" path="res://fortification_position.gd" id="1_3kbyy"]
+[ext_resource type="Texture2D" uid="uid://u7aftujf0iar" path="res://icon.svg" id="2_wnmmb"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3kbyy"]
+radius = 4.0
+
+[node name="FortificationPosition" type="Area2D"]
+script = ExtResource("1_3kbyy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_3kbyy")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_wnmmb")

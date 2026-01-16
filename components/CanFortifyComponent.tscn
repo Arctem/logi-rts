@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://7ec43f5wgx51"]
+
+[ext_resource type="Script" uid="uid://d1jpybaoemgx5" path="res://components/can_fortify_component.gd" id="1_jtnvl"]
+
+[node name="CanFortifyComponent" type="Area2D"]
+script = ExtResource("1_jtnvl")

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://b55qbullojh8l"]
+
+[ext_resource type="Script" uid="uid://c54h6qn0eqroe" path="res://faction_membership_component.gd" id="1_4kcaq"]
+
+[node name="FactionMembershipComponent" type="Node"]
+script = ExtResource("1_4kcaq")

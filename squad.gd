@@ -2,10 +2,19 @@ class_name Squad
 extends Node2D
 
 signal target_changed(new_value)
-signal enemy_spotted
+# signal enemy_spotted
 
-@export var faction: Faction
+@export var faction: Faction:
+    set(v):
+        faction = v
+        $FactionMembershipComponent.faction = v
 @export var depot: SupplyDepot
+@export var assigned_station: Node2D:
+    set(v):
+        assigned_station = v
+        $StationableComponent.assigned_station = v
+        print("Assigned to {0} with my {1} assigned to {2}".format([assigned_station, $StationableComponent, $StationableComponent.assigned_station]))
+
 var members: Array[Dude]
 
 var battle_line_width = 100
@@ -13,44 +22,16 @@ var battle_line_depth = 20
 
 @onready var battle_line = $BattleLine/BattleLinePath/PathFollow2D
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
     pass
 
-# Called every physics frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-    var detected_entities = $DetectionArea.get_overlapping_bodies()
-    var enemy_locations: Array[Vector2] = []
-    for entity in detected_entities:
-        if entity is Dude && entity.faction != self.faction:
-            enemy_locations.append(entity.position)
-    if enemy_locations.is_empty():
-        self.rotation = self.faction.default_direction.angle()
-    else:
-        var avg_position = enemy_locations.reduce(func (a, b): return a + b, Vector2.ZERO)
-        avg_position /= enemy_locations.size()
-        var candidate_angle = self.position.angle_to_point(avg_position)
-        if abs(candidate_angle - self.rotation) > deg_to_rad(15):
-            look_at(avg_position)
+    pass
 
 func _on_target_change_timer_timeout() -> void:
-    #position = Vector2(randf_range(300, 900), randf_range(100, 550))
-    var strength_difference = allies_within_range().size() - enemies_within_range().size()
-    #var new_pos = position + self.faction.default_direction * 10 * strength_difference
-    var new_pos = position + Vector2.RIGHT.rotated(self.rotation) * 10 * strength_difference
-    print("Strength {0} resulted in moving from {1} to {2}".format([strength_difference, position, new_pos]))
-    self.position = new_pos
-    target_changed.emit(position)
-
-func enemies_within_range() -> Array[Dude]:
-    var out: Array[Dude]
-    out.assign($DetectionArea.get_overlapping_bodies().filter(func (body): return body is Dude and body.faction != self.faction and body.is_combat_ready()))
-    return out
-
-func allies_within_range() -> Array[Dude]:
-    var out: Array[Dude]
-    out.assign($DetectionArea.get_overlapping_bodies().filter(func (body): return body is Dude and body.faction == self.faction and body.is_combat_ready()))
-    return out
+    if assigned_station && assigned_station.position != self.position:
+        self.position = assigned_station.position
+        target_changed.emit(position)
 
 func get_battle_line_position(offset: float) -> Vector2:
     battle_line.progress = offset
@@ -86,21 +67,3 @@ func unregister_member(miscreant: Dude) -> bool:
         return false
     self.members.remove_at(index)
     return true
-
-
-func _on_detection_area_body_entered(body: Node2D) -> void:
-    if body is Dude:
-        if body.faction != self.faction:
-            enemy_spotted.emit()
-
-
-func _on_battle_line_body_entered(body: Node2D) -> void:
-    return
-    if body is Dude:
-        if body.faction == self.faction:
-            if $TargetChangeTimer.is_stopped():
-                var line_contents = $BattleLine.get_overlapping_bodies()
-                var squad_count = line_contents.filter(func (x): return x is Dude && x.faction == self.faction && x.is_combat_ready()   ).size()
-                if squad_count > self.members.filter(func (d): return d.is_combat_ready()).size() * 0.75:
-                    print("Starting timer because {0} of {1} members are present.".format([squad_count, self.members.filter(func (d): return d.is_combat_ready()).size()]))
-                    $TargetChangeTimer.start()

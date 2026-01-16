@@ -1,0 +1,21 @@
+[gd_scene load_steps=2 format=3 uid="uid://cl3nmnapcbtmp"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_g686u"]
+vertices = PackedVector2Array(8, 144, -8, 144, -8, -144, 8, -144)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-16, -152, 16, -152, 16, 152, -16, 152)])
+agent_radius = 8.0
+
+[node name="Road" type="Node2D"]
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
+navigation_polygon = SubResource("NavigationPolygon_g686u")
+travel_cost = 0.5
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="."]
+vertices = PackedVector2Array(8, -120, 24, -136, 24, 136, 8, 120)
+carve_navigation_mesh = true
+
+[node name="NavigationObstacle2D2" type="NavigationObstacle2D" parent="."]
+vertices = PackedVector2Array(-24, -136, -8, -120, -8, 120, -24, 136)
+affect_navigation_mesh = true

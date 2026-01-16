@@ -1,18 +1,27 @@
-[gd_scene load_steps=7 format=3 uid="uid://can60j6rsax22"]
+[gd_scene load_steps=12 format=3 uid="uid://can60j6rsax22"]
 
 [ext_resource type="Texture2D" uid="uid://wm214n184oj8" path="res://dude.png" id="1_8kvd6"]
 [ext_resource type="Script" uid="uid://ebkuftqwtlrp" path="res://dude.gd" id="1_prwsp"]
 [ext_resource type="PackedScene" uid="uid://b3b0lcwtmwyvx" path="res://bullet.tscn" id="2_62y41"]
+[ext_resource type="Script" uid="uid://c3e61am0npqbt" path="res://components/desired_velocity_component.gd" id="4_domqy"]
+[ext_resource type="Script" uid="uid://bdyifykrvruma" path="res://components/pathfind_component.gd" id="5_alf57"]
+[ext_resource type="Script" uid="uid://d1jpybaoemgx5" path="res://components/can_fortify_component.gd" id="6_lldsj"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_prwsp"]
 friction = 0.5
 bounce = 1.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_prwsp"]
-radius = 8.0
+radius = 7.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_62y41"]
 radius = 400.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_alf57"]
+radius = 50.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_a8rpk"]
+radius = 150.0
 
 [node name="Dude" type="RigidBody2D"]
 physics_material_override = SubResource("PhysicsMaterial_prwsp")
@@ -28,13 +37,7 @@ texture = ExtResource("1_8kvd6")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_prwsp")
 
-[node name="ThinkReminder" type="Timer" parent="."]
-process_callback = 0
-wait_time = 0.2
-autostart = true
-
 [node name="DetectionArea" type="Area2D" parent="."]
-visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
 shape = SubResource("CircleShape2D_62y41")
@@ -44,15 +47,39 @@ wait_time = 3.0
 one_shot = true
 autostart = true
 
-[node name="HealingTimer" type="Timer" parent="."]
-wait_time = 10.0
-
 [node name="InjuryShroud" type="Polygon2D" parent="."]
 z_index = 1
 color = Color(0, 0, 0, 0.627451)
 polygon = PackedVector2Array(0, -8, 6, -6, 8, 0, 6, 6, 0, 8, -6, 6, -8, 0, -6, -6)
 
+[node name="DesiredVelocityComponent" type="Node" parent="."]
+script = ExtResource("4_domqy")
+metadata/_custom_type_script = "uid://c3e61am0npqbt"
+
+[node name="PathfindComponent" type="Node2D" parent="." node_paths=PackedStringArray("desired_velocity_component")]
+script = ExtResource("5_alf57")
+desired_velocity_component = NodePath("../DesiredVelocityComponent")
+metadata/_custom_type_script = "uid://bdyifykrvruma"
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="PathfindComponent"]
+avoidance_enabled = true
+radius = 8.0
+neighbor_distance = 50.0
+time_horizon_agents = 0.1
+debug_enabled = true
+
+[node name="ShortRange" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShortRange"]
+shape = SubResource("CircleShape2D_alf57")
+
+[node name="CanFortifyComponent" type="Area2D" parent="."]
+script = ExtResource("6_lldsj")
+metadata/_custom_type_script = "uid://d1jpybaoemgx5"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanFortifyComponent"]
+shape = SubResource("CircleShape2D_a8rpk")
+
 [connection signal="bullet_fired" from="." to="." method="_on_bullet_fired"]
-[connection signal="timeout" from="ThinkReminder" to="." method="_on_think_reminder_timeout"]
 [connection signal="timeout" from="ShootReadyTimer" to="." method="_on_shoot_ready_timer_timeout"]
-[connection signal="timeout" from="HealingTimer" to="." method="_on_healing_timer_timeout"]
+[connection signal="velocity_computed" from="PathfindComponent/NavigationAgent2D" to="." method="_on_navigation_agent_2d_velocity_computed"]
