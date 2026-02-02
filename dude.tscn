@@ -1,11 +1,14 @@
-[gd_scene load_steps=12 format=3 uid="uid://can60j6rsax22"]
+[gd_scene load_steps=16 format=3 uid="uid://can60j6rsax22"]
 
 [ext_resource type="Texture2D" uid="uid://wm214n184oj8" path="res://dude.png" id="1_8kvd6"]
 [ext_resource type="Script" uid="uid://ebkuftqwtlrp" path="res://dude.gd" id="1_prwsp"]
 [ext_resource type="PackedScene" uid="uid://b3b0lcwtmwyvx" path="res://bullet.tscn" id="2_62y41"]
 [ext_resource type="Script" uid="uid://c3e61am0npqbt" path="res://components/desired_velocity_component.gd" id="4_domqy"]
 [ext_resource type="Script" uid="uid://bdyifykrvruma" path="res://components/pathfind_component.gd" id="5_alf57"]
+[ext_resource type="PackedScene" uid="uid://d2xetodm38678" path="res://components/bullet_shooter.tscn" id="6_a8rpk"]
 [ext_resource type="Script" uid="uid://d1jpybaoemgx5" path="res://components/can_fortify_component.gd" id="6_lldsj"]
+[ext_resource type="PackedScene" uid="uid://f62bedu4b773" path="res://components/health_component.tscn" id="8_3ph5a"]
+[ext_resource type="PackedScene" uid="uid://bwxdgq1p3c704" path="res://components/hurtbox.tscn" id="9_gqkur"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_prwsp"]
 friction = 0.5
@@ -23,12 +26,14 @@ radius = 50.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_a8rpk"]
 radius = 150.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_lt0j1"]
+radius = 6.0
+
 [node name="Dude" type="RigidBody2D"]
 physics_material_override = SubResource("PhysicsMaterial_prwsp")
 gravity_scale = 0.0
 lock_rotation = true
 script = ExtResource("1_prwsp")
-ammunition_type = ExtResource("2_62y41")
 metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
@@ -41,11 +46,6 @@ shape = SubResource("CircleShape2D_prwsp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
 shape = SubResource("CircleShape2D_62y41")
-
-[node name="ShootReadyTimer" type="Timer" parent="."]
-wait_time = 3.0
-one_shot = true
-autostart = true
 
 [node name="InjuryShroud" type="Polygon2D" parent="."]
 z_index = 1
@@ -80,6 +80,19 @@ metadata/_custom_type_script = "uid://d1jpybaoemgx5"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CanFortifyComponent"]
 shape = SubResource("CircleShape2D_a8rpk")
 
-[connection signal="bullet_fired" from="." to="." method="_on_bullet_fired"]
-[connection signal="timeout" from="ShootReadyTimer" to="." method="_on_shoot_ready_timer_timeout"]
+[node name="BulletShooter" parent="." instance=ExtResource("6_a8rpk")]
+bullet = ExtResource("2_62y41")
+starts_reloaded = true
+aim_variance = 0.2617993877991494
+
+[node name="HealthComponent" parent="." instance=ExtResource("8_3ph5a")]
+
+[node name="HurtBox" parent="." node_paths=PackedStringArray("health_component") instance=ExtResource("9_gqkur")]
+health_component = NodePath("../HealthComponent")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox"]
+shape = SubResource("CircleShape2D_lt0j1")
+
 [connection signal="velocity_computed" from="PathfindComponent/NavigationAgent2D" to="." method="_on_navigation_agent_2d_velocity_computed"]
+[connection signal="died" from="HealthComponent" to="." method="_on_health_component_died"]
+[connection signal="hurt" from="HealthComponent" to="." method="_on_health_component_hurt"]

@@ -2,8 +2,8 @@ class_name DesiredVelocityComponent
 extends Node
 
 @export var max_speed: float = 100
-@export var acceleration_power: float = 0.5
-@export var stopping_power: float = 0.9
+@export var acceleration_power: float = 0.3
+@export var stopping_power: float = 0.5
 var desired_velocity: Vector2
 var desired_direction:
     set(v):

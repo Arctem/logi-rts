@@ -1,10 +1,7 @@
 class_name Dude
 extends RigidBody2D
 
-signal bullet_fired(new_bullet)
-
 @export var debug = false
-@export var ammunition_type: PackedScene
 
 var speed = 100
 var hunger_threshold = 100
@@ -23,9 +20,9 @@ const AIM_VARIANCE = deg_to_rad(20)
 @export var squad: Squad:
     set(value):
         if squad != null:
-            squad.unregister_member(self)
+            squad.unregister_member(self )
         squad = value
-        squad.register_member(self)
+        squad.register_member(self )
         print("Connected to squad: ", squad)
 var faction: Faction:
     get:
@@ -39,20 +36,17 @@ func _ready() -> void:
     $Sprite2D.texture = faction.unit_texture
     $InjuryShroud.hide()
     state_machine = StateMachine.new()
-    state_machine.add(state_follow, state_fortify)
+    state_machine.add(state_follow, state_fortify, state_injured, state_dead)
     state_machine.set_initial_state(state_follow)
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-    pass
     
 func _draw():
     if debug:
         draw_line(Vector2.ZERO, self.to_local($PathfindComponent.target), Color.BLUE)
 
 func _physics_process(delta: float) -> void:
-    queue_redraw()
+    if debug:
+        queue_redraw()
     state_machine.update(delta)
 
 
@@ -66,6 +60,8 @@ func state_follow(_delta: float) -> void:
         state_machine.change_state(state_fortify)
 
 func state_fortify(_delta: float) -> void:
+    attempt_to_shoot_at(closest_enemy())
+
     var fort = $CanFortifyComponent.get_nearest_empty_fortification_position()
     if fort:
         $PathfindComponent.target = fort.global_position
@@ -75,26 +71,26 @@ func state_fortify(_delta: float) -> void:
     if !squad.assigned_station or !$ShortRange.overlaps_area(squad.assigned_station):
         state_machine.change_state(state_follow)
 
+func state_injured(_delta: float) -> void:
+    $DesiredVelocityComponent.desired_velocity = Vector2.ZERO
+    $InjuryShroud.show()
 
-func shoot_at(aim_point: Vector2, variance_radians: float) -> void:
-    var direction = Vector2.UP.angle_to(aim_point - self.position) + randf_range(-variance_radians, variance_radians)
-    #var bullet = Bullet.new(self, self.position, direction)
-    var bullet: Bullet = ammunition_type.instantiate()
-    bullet.parent = self
-    bullet.position = self.position
-    bullet.rotation = direction
-    self.add_sibling(bullet)
-    #add_child(bullet)
-    if debug:
-        print("{0} Fired bullet: {1}".format([self.name, bullet]))
-    self.bullet_fired.emit(bullet)
+func state_dead(_delta: float) -> void:
+    self.queue_free()
+
+func attempt_to_shoot_at(target: Dude) -> void:
+    if target == null:
+        return
+
+    if $BulletShooter.ready_to_fire:
+        $BulletShooter.shoot_at(target.global_position)
 
 func is_at_target() -> bool:
     return (self.position - self.target).length() < TARGET_DISTANCE
     
 func enemies_within_range() -> Array[Dude]:
     var out: Array[Dude]
-    out.assign($DetectionArea.get_overlapping_bodies().filter(func(body): return body is Dude and body.faction != self.faction and body.is_combat_ready()))
+    out.assign($DetectionArea.get_overlapping_bodies().filter(func(body): return is_valid_target(body) and body.faction != self.faction))
     return out
 
 func closest_enemy() -> Dude:
@@ -103,14 +99,17 @@ func closest_enemy() -> Dude:
 
 func allies_within_range() -> Array[Dude]:
     var out: Array[Dude]
-    out.assign($DetectionArea.get_overlapping_bodies().filter(func(body): return body is Dude and body.faction == self.faction and body.is_combat_ready()))
+    out.assign($DetectionArea.get_overlapping_bodies().filter(func(body): return is_valid_target(body) and body.faction == self.faction))
     return out
 
+# filter out dead people and probably other things?
+func is_valid_target(target: Node) -> bool:
+    return target is Dude
 
-var shoot_ready: bool = false
-func _on_shoot_ready_timer_timeout() -> void:
-    shoot_ready = true
 
-func _on_bullet_fired(new_bullet: Variant) -> void:
-    $ShootReadyTimer.start()
-    self.shoot_ready = false
+func _on_health_component_hurt(source: Variant) -> void:
+    state_machine.change_state(state_injured)
+
+
+func _on_health_component_died(source: Variant) -> void:
+    state_machine.change_state(state_dead)
